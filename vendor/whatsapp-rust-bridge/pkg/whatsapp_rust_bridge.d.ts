@@ -564,8 +564,8 @@ export interface InitOutput {
     readonly setLogger: (a: number, b: any) => void;
     readonly updateLogger: (a: any) => void;
     readonly verifySignature: (a: number, b: number, c: number, d: number, e: number, f: number, g: number) => void;
-    readonly __wasm_bindgen_func_elem_1361: (a: number, b: number, c: number, d: any) => void;
-    readonly __wasm_bindgen_func_elem_1378: (a: number, b: number, c: any, d: any) => void;
+    readonly __wasm_bindgen_func_elem_1351: (a: number, b: number, c: number, d: any) => void;
+    readonly __wasm_bindgen_func_elem_1368: (a: number, b: number, c: any, d: any) => void;
     readonly __wbindgen_export: (a: number, b: number) => number;
     readonly __wbindgen_export2: (a: number, b: number, c: number, d: number) => number;
     readonly __wbindgen_export3: (a: number, b: number, c: number) => void;

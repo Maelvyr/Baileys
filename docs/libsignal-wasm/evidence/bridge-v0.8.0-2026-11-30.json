@@ -1,0 +1,12 @@
+{
+  "date": "2026-11-30",
+  "core": "oxidezap/whatsapp-rust@f326af669b36263a23ecbf682ab64580098b1faa",
+  "tag": "v0.8.0",
+  "bridgeSource": "WhiskeySockets/Baileys PR #2067 head 3a788d3d",
+  "build": "npx wasm-pack build --target web --out-dir pkg --no-pack --no-opt",
+  "wasmBytes": 1003520,
+  "artifact": "vendor/whatsapp-rust-bridge/pkg",
+  "sourcePatch": "docs/libsignal-wasm/bridge-core-v0.8.0/source.patch",
+  "compileFix": "buffa::{Message, MessageField} -> waproto::protobuf::{Message, MessageField}",
+  "verification": "Signal suites 8/9 behavior suites passed; integrity hash updated after rebuild"
+}

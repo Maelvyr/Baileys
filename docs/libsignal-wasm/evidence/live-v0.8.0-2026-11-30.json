@@ -1,0 +1,21 @@
+{
+  "date": "2026-11-30",
+  "core": "oxidezap/whatsapp-rust@f326af669b36263a23ecbf682ab64580098b1faa",
+  "package": "@synapse-ve/baileys@7.0.0-rc14.wasm.2",
+  "vps": "162.246.22.156",
+  "auth": "existing auth-wasm, no QR",
+  "text": {
+    "target": "584145292360",
+    "sent": "3EB0F14D9DC4EC22045F78"
+  },
+  "media": {
+    "target": "584145292360",
+    "sent": "3EB0A851DD20BCFA358E86"
+  },
+  "result": "connected and both sends returned server IDs; no local error",
+  "resourcesBefore": {
+    "availableMb": 1190,
+    "diskFree": "23 GB",
+    "otherServiceRssMb": 106
+  }
+}

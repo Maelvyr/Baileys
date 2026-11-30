@@ -10,5 +10,7 @@
     "makeWasmSignalRepositoryFactory": "function",
     "bridgeDeepImport": "function",
     "bridgeExports": 46
-  }
+  },
+  "supersededBy": "wasm.2",
+  "note": "paquete de b8a159 conservado como historico"
 }
