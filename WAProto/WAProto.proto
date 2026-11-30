@@ -1,7 +1,7 @@
 syntax = "proto3";
 package proto;
 
-/// WhatsApp Version: 2.3000.1056508271
+/// WhatsApp Version: 2.3000.1056564086
 
 message ACP2Setting {
     optional bool enabled = 1;
@@ -4598,6 +4598,14 @@ message Message {
             optional bool isLottie = 5;
             optional string mimetype = 6;
             optional int32 premium = 7;
+            optional Audio audio = 8;
+            message Audio {
+                optional string fileName = 1;
+                optional bytes fileSha256 = 2;
+                optional string mimetype = 3;
+                optional bytes waveform = 4;
+            }
+            
         }
         
         enum StickerPackOrigin {

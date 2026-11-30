@@ -11772,6 +11772,7 @@ export namespace proto {
                 isLottie?: (boolean|null);
                 mimetype?: (string|null);
                 premium?: (number|null);
+                audio?: (proto.Message.StickerPackMessage.Sticker.IAudio|null);
             }
 
             class Sticker implements ISticker {
@@ -11783,6 +11784,7 @@ export namespace proto {
                 public isLottie?: (boolean|null);
                 public mimetype?: (string|null);
                 public premium?: (number|null);
+                public audio?: (proto.Message.StickerPackMessage.Sticker.IAudio|null);
                 public static create(properties?: proto.Message.StickerPackMessage.ISticker): proto.Message.StickerPackMessage.Sticker;
                 public static encode(m: proto.Message.StickerPackMessage.ISticker, w?: $protobuf.Writer): $protobuf.Writer;
                 public static decode(r: ($protobuf.Reader|Uint8Array), l?: number): proto.Message.StickerPackMessage.Sticker;
@@ -11790,6 +11792,31 @@ export namespace proto {
                 public static toObject(m: proto.Message.StickerPackMessage.Sticker, o?: $protobuf.IConversionOptions): { [k: string]: any };
                 public toJSON(): { [k: string]: any };
                 public static getTypeUrl(typeUrlPrefix?: string): string;
+            }
+
+            namespace Sticker {
+
+                interface IAudio {
+                    fileName?: (string|null);
+                    fileSha256?: (Uint8Array|null);
+                    mimetype?: (string|null);
+                    waveform?: (Uint8Array|null);
+                }
+
+                class Audio implements IAudio {
+                    constructor(p?: proto.Message.StickerPackMessage.Sticker.IAudio);
+                    public fileName?: (string|null);
+                    public fileSha256?: (Uint8Array|null);
+                    public mimetype?: (string|null);
+                    public waveform?: (Uint8Array|null);
+                    public static create(properties?: proto.Message.StickerPackMessage.Sticker.IAudio): proto.Message.StickerPackMessage.Sticker.Audio;
+                    public static encode(m: proto.Message.StickerPackMessage.Sticker.IAudio, w?: $protobuf.Writer): $protobuf.Writer;
+                    public static decode(r: ($protobuf.Reader|Uint8Array), l?: number): proto.Message.StickerPackMessage.Sticker.Audio;
+                    public static fromObject(d: { [k: string]: any }): proto.Message.StickerPackMessage.Sticker.Audio;
+                    public static toObject(m: proto.Message.StickerPackMessage.Sticker.Audio, o?: $protobuf.IConversionOptions): { [k: string]: any };
+                    public toJSON(): { [k: string]: any };
+                    public static getTypeUrl(typeUrlPrefix?: string): string;
+                }
             }
 
             enum StickerPackOrigin {
