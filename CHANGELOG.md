@@ -1,4 +1,4 @@
-# 7.0.1.wasm.3 (2026-12-03)
+# 7.0.1-wasm.3 (2026-12-03)
 
 - Sincroniza el código oficial de Baileys v7.0.1.
 - Incluye el manejo y ACK del stanza `<status>`.
