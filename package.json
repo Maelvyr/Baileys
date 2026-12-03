@@ -1,7 +1,7 @@
 {
 	"name": "@synapse-ve/baileys",
 	"type": "module",
-	"version": "7.0.1.wasm.3",
+	"version": "7.0.1-wasm.3",
 	"description": "Independent Baileys fork for WhatsApp Web, maintained by Synapse-VE",
 	"keywords": [
 		"whatsapp",
