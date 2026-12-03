@@ -2,6 +2,9 @@
 
 - Sincroniza el código oficial de Baileys v7.0.1.
 - Incluye el manejo y ACK del stanza `<status>`.
+- Guarda `fetchPrivacySettings` ante consultas sin resultado.
+- Mantiene previews de links sin imagen.
+- Envía a dispositivos alcanzables cuando WhatsApp rechaza prekeys de algunos.
 - Mantiene el bridge WASM y el backend legacy del fork.
 
 ## 7.0.1 (2026-12-03)
