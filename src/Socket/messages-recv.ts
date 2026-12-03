@@ -61,7 +61,6 @@ import {
 } from '../Utils/retry-cache'
 import { shouldRetryMessage } from '../Utils/retry-cache'
 import { buildAckStanza } from '../Utils/stanza-ack'
-import { ackStatusNode } from '../Utils/status-ack'
 import {
 	commitTcTokenWithIndex,
 	isTcTokenExpired,
@@ -2020,18 +2019,12 @@ export const makeMessagesRecvSocket = (config: SocketConfig) => {
 		}
 	}
 
-	// Some accounts now get contacts' statuses as a top-level <status> stanza
-	// instead of <message from="status@broadcast">. It isn't decoded here, but it
-	// must be acked: the server ends the stream about 50 minutes later otherwise.
-	const handleStatus = (node: BinaryNode) => ackStatusNode(node, sendMessageAck, onUnexpectedError)
-
 	const offlineNodeProcessor = makeOfflineNodeProcessor(
 		new Map<MessageType, (node: BinaryNode) => Promise<void>>([
 			['message', handleMessage],
 			['call', handleCall],
 			['receipt', handleReceipt],
-			['notification', handleNotification],
-			['status', handleStatus]
+			['notification', handleNotification]
 		]),
 		{
 			isWsOpen: () => ws.isOpen,
@@ -2086,17 +2079,15 @@ export const makeMessagesRecvSocket = (config: SocketConfig) => {
 		await processNode('receipt', node, 'handling receipt', handleReceipt)
 	})
 
-	ws.on('CB:notification', async (node: BinaryNode) => {
-		await processNode('notification', node, 'handling notification', handleNotification)
+	// WhatsApp delivers contacts' status updates as a <status> stanza shaped like a
+	// status@broadcast <message>. Until it is acked, the server stops delivering the
+	// offline backlog and every live message and receipt queued behind it.
+	ws.on('CB:status', async (node: BinaryNode) => {
+		await processNode('message', node, 'processing status', handleMessage)
 	})
 
-	ws.on('CB:status', async (node: BinaryNode) => {
-		// processNode acks ignored JIDs itself, outside handleStatus' try/catch.
-		// Keep the listener catch so that a failed ignored-JID ack is reported
-		// instead of becoming an unhandled rejection.
-		await processNode('status', node, 'acking status stanza', handleStatus).catch(error =>
-			onUnexpectedError(error, 'acking status stanza')
-		)
+	ws.on('CB:notification', async (node: BinaryNode) => {
+		await processNode('notification', node, 'handling notification', handleNotification)
 	})
 
 	ws.on('CB:ack,class:message', (node: BinaryNode) => {
