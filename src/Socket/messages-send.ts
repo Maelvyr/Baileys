@@ -36,8 +36,8 @@ import {
 	selectMediaHost,
 	unixTimestampSeconds
 } from '../Utils'
-import { resolveLidDestination } from '../Utils/lid'
 import { assertSessionsSkippingRefused } from '../Utils/assert-sessions-for-send'
+import { resolveLidDestination } from '../Utils/lid'
 import { getUrlInfo } from '../Utils/link-preview'
 import { makeKeyedMutex, makeMutex } from '../Utils/make-mutex'
 import { getMessageReportingToken, shouldIncludeReportingToken } from '../Utils/reporting-utils'

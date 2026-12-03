@@ -2024,7 +2024,7 @@ export const makeMessagesRecvSocket = (config: SocketConfig) => {
 			['message', handleMessage],
 			['call', handleCall],
 			['receipt', handleReceipt],
-			['notification', handleNotification],
+			['notification', handleNotification]
 		]),
 		{
 			isWsOpen: () => ws.isOpen,
