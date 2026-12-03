@@ -92026,6 +92026,10 @@ export const proto = $root.proto = (() => {
                 case 1:
                     m.welcomeTrigger = 1;
                     break;
+                case "NON_META_AI_ACTIVATION":
+                case 2:
+                    m.welcomeTrigger = 2;
+                    break;
                 }
                 if (d.botAgentMetadata != null) {
                     if (!$util.isObject(d.botAgentMetadata))
@@ -92083,6 +92087,7 @@ export const proto = $root.proto = (() => {
                 const valuesById = {}, values = Object.create(valuesById);
                 values[valuesById[0] = "CHAT_OPEN"] = 0;
                 values[valuesById[1] = "COMPANION_PAIRING"] = 1;
+                values[valuesById[2] = "NON_META_AI_ACTIVATION"] = 2;
                 return values;
             })();
 
@@ -118151,6 +118156,8 @@ export const proto = $root.proto = (() => {
             StatusTemplate.prototype.templateId = null;
             StatusTemplate.prototype.templateName = null;
             StatusTemplate.prototype.thumbnailUrl = null;
+            StatusTemplate.prototype.isAiGenerated = null;
+            StatusTemplate.prototype.categoryId = null;
 
             let $oneOfFields;
 
@@ -118172,6 +118179,18 @@ export const proto = $root.proto = (() => {
                 set: $util.oneOfSetter($oneOfFields)
             });
 
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(StatusTemplate.prototype, "_isAiGenerated", {
+                get: $util.oneOfGetter($oneOfFields = ["isAiGenerated"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(StatusTemplate.prototype, "_categoryId", {
+                get: $util.oneOfGetter($oneOfFields = ["categoryId"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
             StatusTemplate.create = function create(properties) {
                 return new StatusTemplate(properties);
             };
@@ -118189,6 +118208,10 @@ export const proto = $root.proto = (() => {
                     w.uint32(18).string(m.templateName);
                 if (m.thumbnailUrl != null && Object.hasOwnProperty.call(m, "thumbnailUrl"))
                     w.uint32(26).string(m.thumbnailUrl);
+                if (m.isAiGenerated != null && Object.hasOwnProperty.call(m, "isAiGenerated"))
+                    w.uint32(32).bool(m.isAiGenerated);
+                if (m.categoryId != null && Object.hasOwnProperty.call(m, "categoryId"))
+                    w.uint32(42).string(m.categoryId);
                 return w;
             };
 
@@ -118227,6 +118250,14 @@ export const proto = $root.proto = (() => {
                             m.thumbnailUrl = r.string();
                             break;
                         }
+                    case 4: {
+                            m.isAiGenerated = r.bool();
+                            break;
+                        }
+                    case 5: {
+                            m.categoryId = r.string();
+                            break;
+                        }
                     default:
                         r.skipType(t & 7, n);
                         break;
@@ -118259,6 +118290,12 @@ export const proto = $root.proto = (() => {
                 if (d.thumbnailUrl != null) {
                     m.thumbnailUrl = String(d.thumbnailUrl);
                 }
+                if (d.isAiGenerated != null) {
+                    m.isAiGenerated = Boolean(d.isAiGenerated);
+                }
+                if (d.categoryId != null) {
+                    m.categoryId = String(d.categoryId);
+                }
                 return m;
             };
 
@@ -118284,6 +118321,16 @@ export const proto = $root.proto = (() => {
                     d.thumbnailUrl = m.thumbnailUrl;
                     if (o.oneofs)
                         d._thumbnailUrl = "thumbnailUrl";
+                }
+                if (m.isAiGenerated != null && Object.hasOwnProperty.call(m, "isAiGenerated")) {
+                    d.isAiGenerated = m.isAiGenerated;
+                    if (o.oneofs)
+                        d._isAiGenerated = "isAiGenerated";
+                }
+                if (m.categoryId != null && Object.hasOwnProperty.call(m, "categoryId")) {
+                    d.categoryId = m.categoryId;
+                    if (o.oneofs)
+                        d._categoryId = "categoryId";
                 }
                 return d;
             };

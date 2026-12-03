@@ -11231,7 +11231,8 @@ export namespace proto {
 
             enum WelcomeTrigger {
                 CHAT_OPEN = 0,
-                COMPANION_PAIRING = 1
+                COMPANION_PAIRING = 1,
+                NON_META_AI_ACTIVATION = 2
             }
         }
 
@@ -14472,6 +14473,8 @@ export namespace proto {
             templateId?: (string|null);
             templateName?: (string|null);
             thumbnailUrl?: (string|null);
+            isAiGenerated?: (boolean|null);
+            categoryId?: (string|null);
         }
 
         class StatusTemplate implements IStatusTemplate {
@@ -14479,6 +14482,8 @@ export namespace proto {
             public templateId?: (string|null);
             public templateName?: (string|null);
             public thumbnailUrl?: (string|null);
+            public isAiGenerated?: (boolean|null);
+            public categoryId?: (string|null);
             public static create(properties?: proto.StatusAttribution.IStatusTemplate): proto.StatusAttribution.StatusTemplate;
             public static encode(m: proto.StatusAttribution.IStatusTemplate, w?: $protobuf.Writer): $protobuf.Writer;
             public static decode(r: ($protobuf.Reader|Uint8Array), l?: number): proto.StatusAttribution.StatusTemplate;
